@@ -2,9 +2,12 @@
 #define SENSOR_MESSAGE_H
 
 #include <stdbool.h>
+#include <sensor.h>
 
 #define SENSOR_MESSAGE_TYPE_SIZE    25
 #define SENSOR_MESSAGE_DATE_SIZE    30
+
+#define SENSOR_MESSAGE_DATE_FORMAT  "%d/%m/%Y %H:%M:%S"
 
 typedef struct
 {
@@ -15,5 +18,7 @@ typedef struct
 
 bool sensor_message_create (sensor_message_t *object, const char *type, double value, const char *date);
 void sensor_message_print (sensor_message_t *object);
+bool sensor_message_from_entity (sensor_message_t *object, sensor_t *sensor);
+bool sensor_message_to_entity (sensor_message_t *object, sensor_t *sensor);
 
 #endif /* SENSOR_MESSAGE_H */
