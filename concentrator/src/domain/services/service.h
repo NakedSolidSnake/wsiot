@@ -3,11 +3,13 @@
 
 #include <stdbool.h>
 #include <sensor.h>
+#include <repository.h>
 
 #define SERVICE_SENSOR_AMOUNT 3
 
 typedef struct 
 {
+    repository_t repository;
 } service_t;
 
 typedef struct 

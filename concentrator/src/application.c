@@ -109,7 +109,8 @@ static bool concentrator_controller_web_open (concentrator_t *object, concentrat
     web_controller_args_t web_args = 
     {
         .port          = args->web.port,
-        .assets_folder = args->web.assets_folder
+        .assets_folder = args->web.assets_folder,
+        .service       = &object->service
     };
 
     return web_controller_open (&object->web, &web_args);

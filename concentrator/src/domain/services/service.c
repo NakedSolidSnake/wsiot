@@ -8,8 +8,7 @@ bool service_open (service_t *object, service_args_t *args)
 
     if (object != NULL && args != NULL)
     {
-        puts ("service_open");
-        status = true;
+        status = repository_open (&object->repository);
     }
 
     return status;
@@ -21,8 +20,7 @@ bool service_sensor_update_by (service_t *object, sensor_t *sensor)
 
     if (object != NULL && sensor != NULL)
     {
-        puts ("service_sensor_update_by");
-        status = true;
+        status = repository_sensor_update_by (&object->repository, sensor);
     }
 
     return status;
@@ -34,8 +32,7 @@ bool service_sensor_get_by_type (service_t *object, sensor_type_t type, sensor_t
 
     if (object != NULL && sensor != NULL)
     {
-        puts ("service_sensor_get_by_type");
-        status = true;
+        status = repository_sensor_get_by_type (&object->repository, type, sensor);
     }
 
     return status;
@@ -47,8 +44,7 @@ bool service_sensor_get_all (service_t *object, sensor_t sensors [SERVICE_SENSOR
 
     if (object != NULL && sensors != NULL)
     {
-        puts ("service_sensor_get_all");
-        status = true;
+        status = repository_sensor_get_all (&object->repository, sensors);
     }
 
     return status;
@@ -60,8 +56,7 @@ bool service_close (service_t *object)
 
     if (object != NULL)
     {
-        puts ("service_close");
-        status = true;
+        status = repository_close (&object->repository);
     }
 
     return status;
