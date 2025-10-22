@@ -2,15 +2,17 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <sensor_message_deserializer.h>
 
 void events_on_receive (char *buffer, uint32_t *size, void *data)
 {
-    (void)size;
     (void)data;
-    if (strcmp (buffer, "exit") == 0)
-        exit (0);
+    (void)size;
+    
+    sensor_message_t message;
 
-    printf ("Server: %s", buffer);
+    sensor_message_deserializer (&message, buffer);
+    sensor_message_print (&message);
 }
 
 void events_on_send (char *buffer, uint32_t *size, void *data)

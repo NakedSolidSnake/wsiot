@@ -11,6 +11,8 @@ target_link_libraries (concentrator PUBLIC sat)
 
 target_sources (concentrator
   PUBLIC
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/data_provider/sensor_message_deserializer.c
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/dtos/sensor_message.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events/udp_events.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/udp_controller.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/handlers/web_handlers_index.c
@@ -26,6 +28,8 @@ target_include_directories (concentrator
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/handlers
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/data_provider
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/dtos
 )
 
 install (TARGETS concentrator DESTINATION bin)
