@@ -16,7 +16,8 @@ bool udp_controller_open (udp_controller_t *object, udp_controller_args_t *args)
             {
                 .on_receive = events_on_receive,
                 .on_send = events_on_send
-            }
+            },
+            .data    = args->service
         }
     };
 

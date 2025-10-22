@@ -30,6 +30,12 @@ sat_status_t concentrator_open (concentrator_t *object, concentrator_args_t *arg
     {
         do
         {
+            if (service_open (&object->service, &(service_args_t){}) == false)
+            {
+                sat_status_set (&status, false, "concentrator service open error");
+                break;
+            }
+
             if (concentrator_controller_udp_open (object, args) == false)
             {
                 sat_status_set (&status, false, "concentrator udp open error");
@@ -75,7 +81,8 @@ sat_status_t concentrator_close (concentrator_t *object)
     if (object != NULL)
     {
         if (udp_controller_close (&object->udp) == true &&
-            web_controller_close (&object->web) == true)
+            web_controller_close (&object->web) == true &&
+            service_close (&object->service) == true)
         {
             sat_status_set (&status, true, "");
         }
@@ -90,7 +97,8 @@ static bool concentrator_controller_udp_open (concentrator_t *object, concentrat
     {
         .port        = args->udp.port,
         .buffer      = args->udp.buffer,
-        .buffer_size = args->udp.buffer_size
+        .buffer_size = args->udp.buffer_size,
+        .service     = &object->service
     };
 
     return udp_controller_open (&object->udp, &udp_args);

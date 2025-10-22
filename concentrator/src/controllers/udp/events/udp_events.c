@@ -4,10 +4,12 @@
 #include <stdlib.h>
 #include <sensor_message_deserializer.h>
 #include <sensor.h>
+#include <service.h>
 
 void events_on_receive (char *buffer, uint32_t *size, void *data)
 {
-    (void)data;
+    service_t *service = (service_t *)data;
+
     (void)size;
     
     sensor_message_t message;
@@ -15,7 +17,8 @@ void events_on_receive (char *buffer, uint32_t *size, void *data)
 
     sensor_message_deserializer (&message, buffer);
     sensor_message_to_entity (&message, &sensor);
-    sensor_print (&sensor);
+
+    service_sensor_update_by (service, &sensor);
 }
 
 void events_on_send (char *buffer, uint32_t *size, void *data)

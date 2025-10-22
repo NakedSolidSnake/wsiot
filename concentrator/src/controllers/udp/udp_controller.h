@@ -2,7 +2,7 @@
 #define UDP_CONTROLLER_H
 
 #include <sat.h>
-
+#include <service.h>
 
 typedef struct 
 {
@@ -14,7 +14,7 @@ typedef struct
     char *port;
     char *buffer;
     uint16_t buffer_size;
-    
+    service_t *service;
 } udp_controller_args_t;
 
 bool udp_controller_open (udp_controller_t *object, udp_controller_args_t *args);

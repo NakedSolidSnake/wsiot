@@ -11,6 +11,7 @@ target_link_libraries (concentrator PUBLIC sat)
 
 target_sources (concentrator
   PUBLIC
+  ${CMAKE_CURRENT_LIST_DIR}/src/domain/services/service.c
   ${CMAKE_CURRENT_LIST_DIR}/src/domain/models/sensor.c
   ${CMAKE_CURRENT_LIST_DIR}/src/domain/models/sensor_type.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/data_provider/sensor_message_deserializer.c
@@ -33,6 +34,7 @@ target_include_directories (concentrator
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/data_provider
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/dtos
   ${CMAKE_CURRENT_LIST_DIR}/src/domain/models
+  ${CMAKE_CURRENT_LIST_DIR}/src/domain/services
 )
 
 install (TARGETS concentrator DESTINATION bin)

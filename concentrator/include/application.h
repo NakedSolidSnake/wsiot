@@ -3,6 +3,7 @@
 
 #include <udp_controller.h>
 #include <web_controller.h>
+#include <service.h>
 
 typedef struct
 {
@@ -10,6 +11,7 @@ typedef struct
     web_controller_t web;
     char *buffer;
     uint16_t buffer_size;
+    service_t service;
 } concentrator_t;
 
 typedef struct 
