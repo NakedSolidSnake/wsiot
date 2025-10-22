@@ -11,6 +11,8 @@ target_link_libraries (concentrator PUBLIC sat)
 
 target_sources (concentrator
   PUBLIC
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events/udp_events.c
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/udp_controller.c
   ${CMAKE_CURRENT_LIST_DIR}/src/application.c
   ${CMAKE_CURRENT_LIST_DIR}/src/main.c
 )
@@ -18,6 +20,8 @@ target_sources (concentrator
 target_include_directories (concentrator
   PUBLIC
   ${CMAKE_CURRENT_LIST_DIR}/include
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events
 )
 
 install (TARGETS concentrator DESTINATION bin)

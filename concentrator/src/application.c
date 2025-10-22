@@ -1,9 +1,6 @@
 #include <application.h>
 #include <string.h>
 
-static void on_receive (char *buffer, uint32_t *size, void *data);
-static void on_send (char *buffer, uint32_t *size, void *data);
-
 sat_status_t concentrator_init (concentrator_t *object)
 {
     sat_status_t status = sat_status_set (&status, false, "concentrator init error");
@@ -25,24 +22,17 @@ sat_status_t concentrator_open (concentrator_t *object, concentrator_args_t *arg
 
     if (object != NULL && args != NULL)
     {
-        sat_udp_args_t udp_args = 
+        udp_controller_args_t udp_args = 
         {
-            .type   = sat_udp_type_server,
-            .server = 
-            {
-                .service = args->udp.port,
-                .buffer  = args->udp.buffer,
-                .size    = args->udp.buffer_size,
-                .type    = sat_udp_server_type_interactive,
-                .events  = 
-                {
-                    .on_receive = on_receive,
-                    .on_send = on_send
-                }
-            }
+            .port        = args->udp.port,
+            .buffer      = args->udp.buffer,
+            .buffer_size = args->udp.buffer_size
         };
 
-        status = sat_udp_open (&object->server, &udp_args);
+        if (udp_controller_open (&object->udp, &udp_args) == true)
+        {
+            sat_status_set (&status, true, "");
+        }
     }
 
     return status;
@@ -54,10 +44,10 @@ sat_status_t concentrator_run (concentrator_t *object)
 
     if (object != NULL)
     {
-        do
+        if (udp_controller_run (&object->udp) == false)
         {
-            status = sat_udp_run (&object->server);
-        } while (sat_status_get_result (&status) == true);
+            sat_status_set (&status, false, "concentrator run stopped");
+        }
     }
 
     return status;
@@ -69,27 +59,11 @@ sat_status_t concentrator_close (concentrator_t *object)
 
     if (object != NULL)
     {
-        status = sat_udp_close (&object->server);
+        if (udp_controller_close (&object->udp) == true)
+        {
+            sat_status_set (&status, true, "");
+        }
     }
 
     return status;
-}
-
-static void on_receive (char *buffer, uint32_t *size, void *data)
-{
-    (void)size;
-    (void)data;
-    if (strcmp (buffer, "exit") == 0)
-        exit (0);
-
-    printf ("Server: %s", buffer);
-}
-
-static void on_send (char *buffer, uint32_t *size, void *data)
-{
-    (void)data;
-
-    char *hello_message = "Hi, from server\n";
-    strncpy (buffer, hello_message, strlen (hello_message));
-    *size = strlen (hello_message);
 }

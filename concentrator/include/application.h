@@ -1,11 +1,11 @@
 #ifndef APPLICATION_H_
 #define APPLICATION_H_
 
-#include <sat.h>
+#include <udp_controller.h>
 
 typedef struct
 {
-    sat_udp_t server;
+    udp_controller_t udp;
     char *buffer;
     uint16_t buffer_size;
 } concentrator_t;
