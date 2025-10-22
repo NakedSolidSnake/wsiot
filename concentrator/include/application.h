@@ -5,12 +5,20 @@
 
 typedef struct
 {
-    int dummy; // your context
+    sat_udp_t server;
+    char *buffer;
+    uint16_t buffer_size;
 } concentrator_t;
 
 typedef struct 
 {
-    int dummy;
+    /* Parâmetros para configurar o servidor UDP */
+    struct 
+    {
+        char *port;
+        char *buffer;
+        uint16_t buffer_size;
+    } udp;
 } concentrator_args_t;
 
 sat_status_t concentrator_init (concentrator_t *object);
