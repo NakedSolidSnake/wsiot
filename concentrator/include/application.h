@@ -2,23 +2,31 @@
 #define APPLICATION_H_
 
 #include <udp_controller.h>
+#include <web_controller.h>
 
 typedef struct
 {
     udp_controller_t udp;
+    web_controller_t web;
     char *buffer;
     uint16_t buffer_size;
 } concentrator_t;
 
 typedef struct 
 {
-    /* Parâmetros para configurar o servidor UDP */
     struct 
     {
         char *port;
         char *buffer;
         uint16_t buffer_size;
     } udp;
+
+    /* Configurações para o controlador Web */
+    struct 
+    {
+        char *port;
+        char *assets_folder;
+    } web;
 } concentrator_args_t;
 
 sat_status_t concentrator_init (concentrator_t *object);

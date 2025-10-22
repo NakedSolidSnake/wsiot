@@ -13,6 +13,8 @@ target_sources (concentrator
   PUBLIC
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events/udp_events.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/udp_controller.c
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/handlers/web_handlers_index.c
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/web_controller.c 
   ${CMAKE_CURRENT_LIST_DIR}/src/application.c
   ${CMAKE_CURRENT_LIST_DIR}/src/main.c
 )
@@ -22,6 +24,8 @@ target_include_directories (concentrator
   ${CMAKE_CURRENT_LIST_DIR}/include
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/udp/events
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web
+  ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/handlers
 )
 
 install (TARGETS concentrator DESTINATION bin)

@@ -5,7 +5,7 @@
 #include <application.h>
 
 #define UDP_BUFFER_SIZE 1024
-#define UDP_PORT "1234"
+#define SERVICE_PORT "1234"
 
 int main(int argc, char *argv[])
 {
@@ -20,7 +20,13 @@ int main(int argc, char *argv[])
         {
             .buffer = buffer,
             .buffer_size = UDP_BUFFER_SIZE,
-            .port = UDP_PORT
+            .port = SERVICE_PORT
+        },
+        /* Configuração para o web */
+        .web =
+        {
+            .port = SERVICE_PORT,
+            .assets_folder = "/development/assets"
         }
     };
 
