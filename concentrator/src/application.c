@@ -4,6 +4,9 @@
 static bool concentrator_controller_udp_open (concentrator_t *object, concentrator_args_t *args);
 static bool concentrator_controller_web_open (concentrator_t *object, concentrator_args_t *args);
 
+static void *concentrator_udp_run (void *args);
+static void *concentrator_web_run (void *args);
+
 sat_status_t concentrator_init (concentrator_t *object)
 {
     sat_status_t status = sat_status_set (&status, false, "concentrator init error");
@@ -48,15 +51,18 @@ sat_status_t concentrator_open (concentrator_t *object, concentrator_args_t *arg
 
 sat_status_t concentrator_run (concentrator_t *object)
 {
-    sat_status_t status = sat_status_set (&status, false, "concentrator run error");
+    sat_status_t status = sat_status_set (&status, true, "");
 
     if (object != NULL)
     {
-        // if (udp_controller_run (&object->udp) == false &&
-        if (web_controller_run (&object->web) == false)
-        {
-            sat_status_set (&status, false, "concentrator run stopped");
-        }
+        pthread_t udp_thread;
+        pthread_t web_thread;
+
+        pthread_create (&udp_thread, NULL, concentrator_udp_run, &object->udp);
+        pthread_create (&web_thread, NULL, concentrator_web_run, &object->web);
+
+        pthread_join (udp_thread, NULL);
+        pthread_join (web_thread, NULL);
     }
 
     return status;
@@ -99,4 +105,18 @@ static bool concentrator_controller_web_open (concentrator_t *object, concentrat
     };
 
     return web_controller_open (&object->web, &web_args);
+}
+
+static void *concentrator_udp_run (void *args)
+{
+    udp_controller_t *udp = (udp_controller_t *)args;
+    udp_controller_run (udp);
+    return NULL;
+}
+
+static void *concentrator_web_run (void *args)
+{
+    web_controller_t *web = (web_controller_t *)args;
+    web_controller_run (web);
+    return NULL;
 }
