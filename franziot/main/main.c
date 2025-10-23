@@ -8,8 +8,9 @@
 #include "sntp.h"
 #include "message.h"
 #include "temperature.h"
+#include "pressure.h"
 
-void app_main (void)
+void app_main(void)
 {
     udp_client_t udp;    
     message_t message;
@@ -21,6 +22,18 @@ void app_main (void)
     {
         .pin = 17
     };
+
+    pressure_t pressure;
+    pressure_args_t pressure_args = 
+    {
+        .pin = 
+        {
+            .scl = 9,
+            .sda = 8
+        }
+    };
+
+    pressure_values_t pressure_values;
 
     ESP_ERROR_CHECK (nvs_flash_init ());
     ESP_ERROR_CHECK (esp_netif_init ());
@@ -35,6 +48,10 @@ void app_main (void)
     temperature_init (&temperature);
     temperature_open (&temperature, &args);
 
+    pressure_init (&pressure);
+    pressure_open (&pressure, &pressure_args);
+
+
     while (true)
     {
         temperature_get_values (&temperature, &values);
@@ -44,6 +61,12 @@ void app_main (void)
 
         message_format (&message, "humidity", values.humidity);
         udp_client_send (&udp, &message, MESSAGE_BUFFER_SIZE);
+
+        pressure_get_values (&pressure, &pressure_values);
+
+        message_format (&message, "barometry", pressure_values.pressure);
+        udp_client_send (&udp, &message, MESSAGE_BUFFER_SIZE);
+
 
         vTaskDelay (2000 / portTICK_PERIOD_MS);
     }
