@@ -1,0 +1,491 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "89f4fb00540829d8",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Periodic",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "10",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 240,
+        "y": 440,
+        "wires": [
+            [
+                "ee0d0553fdeacf42"
+            ]
+        ]
+    },
+    {
+        "id": "ee0d0553fdeacf42",
+        "type": "http request",
+        "z": "f6f2187d.f17ca8",
+        "name": "Get Sensors",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://development:1234/v1/sensors",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 410,
+        "y": 440,
+        "wires": [
+            [
+                "29e0c6b0495de683"
+            ]
+        ]
+    },
+    {
+        "id": "29e0c6b0495de683",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "Convert To Object",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 610,
+        "y": 440,
+        "wires": [
+            [
+                "097249f6333e4b0d"
+            ]
+        ]
+    },
+    {
+        "id": "097249f6333e4b0d",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Split Messages",
+        "func": "var sensors;\n\ntry {\n    // Parse da string JSON recebida\n    sensors = JSON.parse(msg.payload);\n} catch (e) {\n    // Se não conseguir fazer parse, retorna erro\n    node.error(\"Erro ao fazer parse do JSON: \" + e.message);\n    return null;\n}\n\n// Cria mensagens para cada tipo de sensor\nvar tempMsg = null;\nvar humidityMsg = null;\nvar barometerMsg = null;\n\n// Processa cada sensor no array\nsensors.forEach(function(sensor) {\n    if (sensor.type === \"temperature\") {\n        tempMsg = {payload: sensor.value, topic: \"temperature\", date: sensor.date};\n    } else if (sensor.type === \"humidity\") {\n        humidityMsg = {payload: sensor.value, topic: \"humidity\", date: sensor.date};\n    } else if (sensor.type === \"barometry\") {\n        barometerMsg = {payload: sensor.value, topic: \"barometry\", date: sensor.date};\n    }\n});\n\n// Retorna array com as 3 saídas (outputs)\nreturn [tempMsg, humidityMsg, barometerMsg];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 440,
+        "wires": [
+            [
+                "b4a29073efaa742e",
+                "b1e0e621e4ff4645"
+            ],
+            [
+                "187211fb6fd46253",
+                "4bbe19b31d1353e3"
+            ],
+            [
+                "0727eef804ba1849",
+                "859acce872df66c0"
+            ]
+        ]
+    },
+    {
+        "id": "b4a29073efaa742e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Data Temperature",
+        "func": "let temperature = {\n            payload: msg.payload,\n            topic: \"Temperature\",  // Nome da série no gráfico\n            timestamp: new Date()\n        };\nreturn temperature;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1110,
+        "y": 220,
+        "wires": [
+            [
+                "0004199b2eb38e3a"
+            ]
+        ]
+    },
+    {
+        "id": "0727eef804ba1849",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Data Barometry",
+        "func": "let barometry = {\n            payload: msg.payload,\n            topic: \"Barometry\",\n            timestamp: new Date()\n        };\nreturn barometry;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 300,
+        "wires": [
+            [
+                "9c8c09c5f9fae6a6"
+            ]
+        ]
+    },
+    {
+        "id": "b1e0e621e4ff4645",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Temperature",
+        "group": "b3aab1e3542f348e",
+        "order": 1,
+        "width": "10",
+        "height": "8",
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "ºC",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "15",
+        "seg2": "35",
+        "diff": true,
+        "className": "",
+        "x": 1110,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "187211fb6fd46253",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidity",
+        "group": "b3aab1e3542f348e",
+        "order": 2,
+        "width": "10",
+        "height": "8",
+        "gtype": "wave",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1100,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "859acce872df66c0",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Barometer",
+        "group": "b3aab1e3542f348e",
+        "order": 9,
+        "width": "10",
+        "height": "8",
+        "gtype": "donut",
+        "title": "Barometer",
+        "label": "hPA",
+        "format": "{{value}}",
+        "min": "750",
+        "max": "1200",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1110,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "0004199b2eb38e3a",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "Temperature",
+        "group": "7126696d374daf19",
+        "order": 1,
+        "width": 10,
+        "height": 8,
+        "label": "Temperature",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "40",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": true,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#e01b24",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1330,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f58f5c3271031992",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidity",
+        "group": "7126696d374daf19",
+        "order": 3,
+        "width": 10,
+        "height": 8,
+        "label": "Humidity",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "10",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": true,
+        "colors": [
+            "#1f77b4",
+            "#3584e4",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#9141ac",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1320,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9c8c09c5f9fae6a6",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "Barometry",
+        "group": "7126696d374daf19",
+        "order": 2,
+        "width": 10,
+        "height": 8,
+        "label": "Barometry",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "750",
+        "ymax": "1200",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9141ac",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1330,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4bbe19b31d1353e3",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Data Humidity",
+        "func": "let humidity = {\n            payload: msg.payload,\n            topic: \"Humidity\",  // Nome da série no gráfico\n            timestamp: new Date()\n        };\nreturn humidity;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 260,
+        "wires": [
+            [
+                "f58f5c3271031992"
+            ]
+        ]
+    },
+    {
+        "id": "b3eabf72c3a15683",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 3,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "083637a3694cf1aa",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 4,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "fd37508cbcc66949",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 5,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "3de11e8d450a4d98",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 6,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "51e8c4e7003b3e8b",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 7,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "f7bce18b67d4ad88",
+        "type": "ui_spacer",
+        "z": "f6f2187d.f17ca8",
+        "name": "spacer",
+        "group": "b3aab1e3542f348e",
+        "order": 8,
+        "width": 20,
+        "height": 1
+    },
+    {
+        "id": "b3aab1e3542f348e",
+        "type": "ui_group",
+        "name": "Gauges",
+        "tab": "d4bf658d1a0af90f",
+        "order": 1,
+        "disp": true,
+        "width": 32,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7126696d374daf19",
+        "type": "ui_group",
+        "name": "Graphics",
+        "tab": "574f63d92ff1fe13",
+        "order": 1,
+        "disp": true,
+        "width": 30,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d4bf658d1a0af90f",
+        "type": "ui_tab",
+        "name": "Gauges",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "574f63d92ff1fe13",
+        "type": "ui_tab",
+        "name": "Graphics",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "2923450502153d3b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

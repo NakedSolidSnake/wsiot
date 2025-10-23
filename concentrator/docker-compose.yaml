@@ -9,3 +9,12 @@ services:
     ports:
     - "1234:1234/udp"
     - "1234:1234/tcp"
+  node-red:
+    image: nodered/node-red:latest
+    ports:
+      - "1880:1880"
+    volumes:
+      - node-red-data:/data
+
+volumes:
+  node-red-data:
