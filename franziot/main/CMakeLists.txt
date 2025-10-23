@@ -11,8 +11,11 @@ idf_component_register(SRCS "main.c"
                             "communication/message.c"
                             "sensors/temperature.c"
                             "sensors/pressure.c"
+                            "application/pressure_task.c"
+                            "application/temperature_task.c"
                     PRIV_REQUIRES ${priv_requires}
                     INCLUDE_DIRS "."
                                  "communication/"
                                  "sensors/"
+                                 "application/"
                     REQUIRES bmp280 dht nvs_flash esp_event esp_netif lwip)
