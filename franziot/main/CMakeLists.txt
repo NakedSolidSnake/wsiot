@@ -9,6 +9,9 @@ idf_component_register(SRCS "main.c"
                             "communication/udp_client.c"
                             "communication/sntp.c"
                             "communication/message.c"
+                            "sensors/temperature.c"
                     PRIV_REQUIRES ${priv_requires}
                     INCLUDE_DIRS "."
-                                 "communication/")
+                                 "communication/"
+                                 "sensors/"
+                    REQUIRES dht nvs_flash esp_event esp_netif lwip)
