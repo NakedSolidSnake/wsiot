@@ -69,4 +69,7 @@ static void web_controller_handlers_register (web_controller_t *object)
 {
     sat_status_t status = sat_webserver_add_endpoint (&object->web, "/", "GET", handlers_index, object->service);
     assert (sat_status_get_result (&status) == true);
+
+    status = sat_webserver_add_endpoint (&object->web, "/v1/sensors", "GET", handlers_sensors_get, object->service);
+    assert (sat_status_get_result (&status) == true);
 }

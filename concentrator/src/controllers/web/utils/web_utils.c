@@ -14,6 +14,10 @@ int send_response (struct mg_connection *connection, const web_response_t *const
                                        "Content-Type",
                                        (char *)web_response->content_type);
 
+    sat_webserver_response_header_add (&response, 
+                                       "Access-Control-Allow-Origin",
+                                       "*");
+
     sat_webserver_response_send (connection, response);
 
 

@@ -9,6 +9,8 @@
 
 #define SENSOR_MESSAGE_DATE_FORMAT  "%d/%m/%Y %H:%M:%S"
 
+#define SENSOR_MESSAGE_AMOUNT       3
+
 typedef struct
 {
     char type [SENSOR_MESSAGE_TYPE_SIZE + 1];
@@ -20,5 +22,6 @@ bool sensor_message_create (sensor_message_t *object, const char *type, double v
 void sensor_message_print (sensor_message_t *object);
 bool sensor_message_from_entity (sensor_message_t *object, sensor_t *sensor);
 bool sensor_message_to_entity (sensor_message_t *object, sensor_t *sensor);
+bool sensor_message_list_from_entity_list (sensor_message_t object [SENSOR_MESSAGE_AMOUNT], sensor_t sensors [SENSOR_MESSAGE_AMOUNT]);
 
 #endif /* SENSOR_MESSAGE_H */

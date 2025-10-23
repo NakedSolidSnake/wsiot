@@ -73,3 +73,26 @@ bool sensor_message_to_entity (sensor_message_t *object, sensor_t *sensor)
 
     return status;
 }
+
+bool sensor_message_list_from_entity_list (sensor_message_t object [SENSOR_MESSAGE_AMOUNT], sensor_t sensors [SENSOR_MESSAGE_AMOUNT])
+{
+    bool status = false;
+
+    if (object != NULL && sensors != NULL)
+    {
+        memset (object, 0, sizeof (sensor_message_t) * SENSOR_MESSAGE_AMOUNT);
+        
+        status = true;
+
+        for (int i = 0; i < SENSOR_MESSAGE_AMOUNT; i++)
+        {
+            if (sensor_message_from_entity (&object[i], &sensors[i]) == false)
+            {
+                status = false;
+                break;
+            }
+        }
+    }
+
+    return status;
+}
