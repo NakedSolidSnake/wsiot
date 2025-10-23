@@ -6,5 +6,7 @@ if(${target} STREQUAL "linux")
 endif()
 
 idf_component_register(SRCS "main.c"
-                    PRIV_REQUIRES ${priv_requires}
-                    INCLUDE_DIRS ".")
+                            "communication/udp_client.c"
+                       PRIV_REQUIRES ${priv_requires}
+                       INCLUDE_DIRS "."
+                                    "communication/")
