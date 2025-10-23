@@ -7,6 +7,8 @@ endif()
 
 idf_component_register(SRCS "main.c"
                             "communication/udp_client.c"
-                       PRIV_REQUIRES ${priv_requires}
-                       INCLUDE_DIRS "."
-                                    "communication/")
+                            "communication/sntp.c"
+                            "communication/message.c"
+                    PRIV_REQUIRES ${priv_requires}
+                    INCLUDE_DIRS "."
+                                 "communication/")
