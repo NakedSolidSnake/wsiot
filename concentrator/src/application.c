@@ -1,8 +1,8 @@
 #include <application.h>
 #include <string.h>
 
-static bool concentrator_controller_udp_open (concentrator_t *object, concentrator_args_t *args);
-static bool concentrator_controller_web_open (concentrator_t *object, concentrator_args_t *args);
+static bool concentrator_controller_udp_open (concentrator_t *object);
+static bool concentrator_controller_web_open (concentrator_t *object);
 
 static void *concentrator_udp_run (void *args);
 static void *concentrator_web_run (void *args);
@@ -30,19 +30,21 @@ sat_status_t concentrator_open (concentrator_t *object, concentrator_args_t *arg
     {
         do
         {
-            if (service_open (&object->service, &(service_args_t){.path = args->path}) == false)
+            config_load (&object->config, args->config_file);
+
+            if (service_open (&object->service, &(service_args_t){.path = object->config.csv_path}) == false)
             {
                 sat_status_set (&status, false, "concentrator service open error");
                 break;
             }
 
-            if (concentrator_controller_udp_open (object, args) == false)
+            if (concentrator_controller_udp_open (object) == false)
             {
                 sat_status_set (&status, false, "concentrator udp open error");
                 break;
             }
 
-            if (concentrator_controller_web_open (object, args) == false)
+            if (concentrator_controller_web_open (object) == false)
             {
                 sat_status_set (&status, false, "concentrator web open error");
                 break;
@@ -84,6 +86,7 @@ sat_status_t concentrator_close (concentrator_t *object)
             web_controller_close (&object->web) == true &&
             service_close (&object->service) == true)
         {
+            config_unload (&object->config);
             sat_status_set (&status, true, "");
         }
     }
@@ -91,25 +94,25 @@ sat_status_t concentrator_close (concentrator_t *object)
     return status;
 }
 
-static bool concentrator_controller_udp_open (concentrator_t *object, concentrator_args_t *args)
+static bool concentrator_controller_udp_open (concentrator_t *object)
 {
     udp_controller_args_t udp_args = 
     {
-        .port        = args->udp.port,
-        .buffer      = args->udp.buffer,
-        .buffer_size = args->udp.buffer_size,
+        .port        = object->config.udp.port,
+        .buffer      = object->config.udp.buffer.data,
+        .buffer_size = object->config.udp.buffer.size,
         .service     = &object->service
     };
 
     return udp_controller_open (&object->udp, &udp_args);
 }
 
-static bool concentrator_controller_web_open (concentrator_t *object, concentrator_args_t *args)
+static bool concentrator_controller_web_open (concentrator_t *object)
 {
     web_controller_args_t web_args = 
     {
-        .port          = args->web.port,
-        .assets_folder = args->web.assets_folder,
+        .port          = object->config.web.port,
+        .assets_folder = object->config.web.assets_folder,
         .service       = &object->service
     };
 

@@ -4,31 +4,14 @@
 #include <stdio.h>
 #include <application.h>
 
-#define UDP_BUFFER_SIZE 1024
-#define SERVICE_PORT "1234"
-
 int main(int argc, char *argv[])
 {
     sat_status_t status;
 
-    char buffer [UDP_BUFFER_SIZE];
-
     concentrator_t concentrator;
     concentrator_args_t args =
     {
-        .udp =
-        {
-            .buffer = buffer,
-            .buffer_size = UDP_BUFFER_SIZE,
-            .port = SERVICE_PORT
-        },
-        /* Configuração para o web */
-        .web =
-        {
-            .port = SERVICE_PORT,
-            .assets_folder = "/development/assets"
-        },
-        .path = "/tmp"
+        .config_file = (argc > 1) ? argv [1] : NULL
     };
 
     do
