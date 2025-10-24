@@ -4,16 +4,19 @@
 #include <stdbool.h>
 #include <sensor.h>
 #include <repository.h>
+#include <repository_csv.h>
 
 #define SERVICE_SENSOR_AMOUNT 3
 
 typedef struct 
 {
     repository_t repository;
+    repository_csv_t csv;
 } service_t;
 
 typedef struct 
 {
+    const char *path;
 } service_args_t;
 
 bool service_open (service_t *object, service_args_t *args);

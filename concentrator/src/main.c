@@ -27,7 +27,8 @@ int main(int argc, char *argv[])
         {
             .port = SERVICE_PORT,
             .assets_folder = "/development/assets"
-        }
+        },
+        .path = "/tmp"
     };
 
     do

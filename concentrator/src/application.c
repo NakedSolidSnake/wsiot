@@ -30,7 +30,7 @@ sat_status_t concentrator_open (concentrator_t *object, concentrator_args_t *arg
     {
         do
         {
-            if (service_open (&object->service, &(service_args_t){}) == false)
+            if (service_open (&object->service, &(service_args_t){.path = args->path}) == false)
             {
                 sat_status_set (&status, false, "concentrator service open error");
                 break;

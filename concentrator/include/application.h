@@ -29,6 +29,8 @@ typedef struct
         char *port;
         char *assets_folder;
     } web;
+
+    const char *path;
 } concentrator_args_t;
 
 sat_status_t concentrator_init (concentrator_t *object);

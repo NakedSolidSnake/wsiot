@@ -8,7 +8,11 @@ bool service_open (service_t *object, service_args_t *args)
 
     if (object != NULL && args != NULL)
     {
-        status = repository_open (&object->repository);
+        if (repository_open (&object->repository) == true &&
+            repository_csv_open (&object->csv, &(repository_csv_args_t){.path = args->path}) == true)
+        {
+            status = true;
+        }
     }
 
     return status;
@@ -20,7 +24,11 @@ bool service_sensor_update_by (service_t *object, sensor_t *sensor)
 
     if (object != NULL && sensor != NULL)
     {
-        status = repository_sensor_update_by (&object->repository, sensor);
+        if (repository_sensor_update_by (&object->repository, sensor) == true)
+        {
+            repository_csv_append (&object->csv, sensor);
+            status = true;
+        }
     }
 
     return status;

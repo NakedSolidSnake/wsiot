@@ -11,6 +11,7 @@ target_link_libraries (concentrator PUBLIC sat)
 
 target_sources (concentrator
   PUBLIC
+  ${CMAKE_CURRENT_LIST_DIR}/src/repositories/repository_csv.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/handlers/web_handlers_sensors.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/data_provider/sensor_message_serializer.c
   ${CMAKE_CURRENT_LIST_DIR}/src/controllers/web/utils/web_utils.c
