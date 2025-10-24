@@ -1,0 +1,12 @@
+services:
+  concentrator:
+    build: .
+    volumes:
+    - ./csv_data:/csv_data
+    - ./config.ini:/app/config.ini
+    - ./assets:/assets
+    ports:
+      - "${PORT:-1234}:$PORT/udp"
+      - "${PORT:-1234}:$PORT/tcp"
+    restart: always
+    command: ["/app/config.ini"]
