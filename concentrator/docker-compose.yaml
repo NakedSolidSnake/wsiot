@@ -2,7 +2,7 @@ version: "3"
 services:
   development:
     #build: .
-    image: solidcris/development
+    image: solidcris/development:1.0.4
     container_name: concentrator
     volumes:
     - .:/development

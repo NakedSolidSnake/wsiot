@@ -1,4 +1,4 @@
-FROM solidcris/production
+FROM solidcris/production:1.0.4
 
 WORKDIR /app
 
